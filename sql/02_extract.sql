@@ -1,0 +1,23 @@
+-- 02_extract.sql
+
+USE WAREHOUSE FE_WAREHOUSE;
+USE DATABASE FE_DEMO_DB;
+USE SCHEMA RAW;
+
+/*
+ * The TPCH_SF1 schema holds a set of tables for benchmarking.  We use
+ * CUSTOMER, ORDERS and LINEITEM to build our features.  Creating views
+ * preserves the original tables and avoids accidental modifications.
+ */
+
+CREATE OR REPLACE VIEW CUSTOMER AS
+SELECT *
+FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.CUSTOMER;
+
+CREATE OR REPLACE VIEW ORDERS AS
+SELECT *
+FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.ORDERS;
+
+CREATE OR REPLACE VIEW LINEITEM AS
+SELECT *
+FROM SNOWFLAKE_SAMPLE_DATA.TPCH_SF1.LINEITEM;
